@@ -11,8 +11,8 @@ async function bootstrap() {
 
   // Configurando Swagger
   const config = new DocumentBuilder()
-    .setTitle('BackEnd Api Rest POS/INventarios')
-    .setDescription('Servicios Api para sistemas de ventas post e inventarios')
+    .setTitle('BackEnd Api Rest POS/Inventarios')
+    .setDescription('Servicios Api para sistemas de ventas (pos) e inventarios')
     .setVersion('1.0')
     .addTag('apis')
     .build();

@@ -3,6 +3,9 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
+import { UsersModule } from './modules/admin/users/users.module.js';
+import { RolesModule } from './modules/admin/roles/roles.module.js';
+import { PermissionsModule } from './modules/admin/permissions/permissions.module.js';
 
 @Module({
   imports: [
@@ -25,6 +28,9 @@ import { ConfigModule } from '@nestjs/config';
       // Mostrar consultas SQL
       logging: true,
     }),
+    UsersModule,
+    RolesModule,
+    PermissionsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
