@@ -10,6 +10,8 @@ import { InventarioModule } from './modules/admin/inventario/inventario/inventar
 import { CategoriaModule } from './modules/admin/inventario/categoria/categoria.module.js';
 import { ProductoModule } from './modules/admin/inventario/producto/producto.module.js';
 import { AlmacenModule } from './modules/admin/inventario/almacen/almacen.module.js';
+import { MarcaModule } from './modules/admin/inventario/marca/marca.module.js';
+import { UnidadMedidaModule } from './modules/admin/inventario/unidad_medida/unidad_medida.module.js';
 
 @Module({
   imports: [
@@ -32,6 +34,8 @@ import { AlmacenModule } from './modules/admin/inventario/almacen/almacen.module
     ProductoModule,
     AlmacenModule,
     InventarioModule,
+    MarcaModule,
+    UnidadMedidaModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -41,12 +41,25 @@ npm run migration:delete -- 1797393265091-create_users_table.ts
 # o
 npm run migration:delete -- create_users_table
 ```
+## Cómo utilizar los comandos
 
-Si la migracion ya fue ejecutada, primero debes revertirla con
-`npm run migration:revert`; luego puedes eliminarla.
-
-Nota: los scripts usan `tsx` (no se necesita `ts-node`) y las migraciones se
-generan en formato ESM porque el proyecto tiene `"type": "module"`.
-`migration:generate` necesita conexion activa a PostgreSQL y la base
-`DB_DATABASE` creada. No uses `--name=...`; TypeORM no tiene esa opcion, el
-nombre va en la ruta del archivo.
+### Crear migración vacía	
+```bash
+npm run migration:create -- src/database/migrations/CrearCategorias
+```
+### Generar migración automática
+```bash	
+npm run migration:generate -- src/database/migrations/CrearCategorias
+```
+### Ejecutar migraciones	
+```bash
+npm run migration:run
+```
+### Revertir última migración
+```bash
+npm run migration:revert
+```
+### Consultar estado	
+```bash
+npm run migration:show
+```

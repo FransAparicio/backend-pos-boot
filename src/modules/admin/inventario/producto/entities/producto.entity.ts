@@ -1,5 +1,8 @@
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { Categoria } from "../../categoria/entities/categoria.entity.js";
+import { Marca } from "../../marca/entities/marca.entity.js";
+import { UnidadMedida } from "../../unidad_medida/entities/unidad_medida.entity.js";
+import { ProductoUnidad } from "./producto-unidad.entity.js";
 
 @Entity("productos")
 export class Producto {
@@ -23,7 +26,50 @@ export class Producto {
     estado: boolean;
 
     // Muchos productos pertenecen a una categoría
-    @ManyToOne(() => Categoria, categoria => categoria.productos, {eager: true})
+    @ManyToOne(
+        () => Categoria, 
+        categoria => categoria.productos, 
+        {
+            eager: true,
+            nullable: false,
+            onDelete: "RESTRICT"        
+        })
     @JoinColumn({name: "categoria_id"})
-   categoria: Categoria;
+    categoria: Categoria;
+
+    // Relación con marca
+    @ManyToOne(
+        () => Marca,
+        {
+            nullable: false,
+            onDelete: 'RESTRICT'
+        }
+    )
+    @JoinColumn({ name: 'marca_id' })
+    marca: Marca;
+
+    // Unidad de medida base
+    @ManyToOne(
+        () => UnidadMedida,
+        {
+            nullable: false,
+            onDelete: 'RESTRICT'
+        }
+    )
+    @JoinColumn({ name: 'unidad_base_id' })
+    unidadBase: UnidadMedida;
+
+    // Unidades comerciales adicionales
+    @OneToMany(
+        () => ProductoUnidad,
+        unidad => unidad.producto
+    )
+    unidades: ProductoUnidad[];
+
+    @CreateDateColumn({ name: 'created_at' })
+    createdAt: Date;
+
+    @UpdateDateColumn({ name: 'updated_at' })
+    updatedAt: Date;
+
 }
