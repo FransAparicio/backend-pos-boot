@@ -6,12 +6,14 @@ import { ConfigModule } from '@nestjs/config';
 import { UsersModule } from './modules/admin/users/users.module.js';
 import { RolesModule } from './modules/admin/roles/roles.module.js';
 import { PermissionsModule } from './modules/admin/permissions/permissions.module.js';
+import { InventarioModule } from './modules/admin/inventario/inventario/inventario.module.js';
+import { CategoriaModule } from './modules/admin/inventario/categoria/categoria.module.js';
+import { ProductoModule } from './modules/admin/inventario/producto/producto.module.js';
+import { AlmacenModule } from './modules/admin/inventario/almacen/almacen.module.js';
 
 @Module({
   imports: [
-    // Configuracion del archivo de configuracion .env
     ConfigModule.forRoot(),
-    // Configuracion de la Base de Datos
     TypeOrmModule.forRoot({
       type: 'postgres',
       host: process.env.DB_HOST,
@@ -19,18 +21,17 @@ import { PermissionsModule } from './modules/admin/permissions/permissions.modul
       username: process.env.DB_USERNAME,
       password: process.env.DB_PASSWORD,
       database: process.env.DB_DATABASE,
-      // Carga automatica de entidades
       autoLoadEntities: true,
-
-      // Administracion del esquema
       synchronize: false,
-
-      // Mostrar consultas SQL
       logging: true,
     }),
     UsersModule,
     RolesModule,
     PermissionsModule,
+    CategoriaModule,
+    ProductoModule,
+    AlmacenModule,
+    InventarioModule,
   ],
   controllers: [AppController],
   providers: [AppService],

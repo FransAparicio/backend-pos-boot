@@ -26,11 +26,27 @@ npm run migration:create -- src/database/migrations/add_indexes
 ## Ejecutar / revertir / listar
 
 ```bash
-npm run migration:run
-npm run migration:revert
-npm run migration:show
+npm run migration:show    # Muestra [X] ejecutadas y [ ] pendientes
+npm run migration:run     # Ejecuta todas las migraciones pendientes
+npm run migration:revert  # Revierte la ultima migracion ejecutada
 ```
 
-Nota: `migration:generate` necesita conexion activa a PostgreSQL y la base
+## Eliminar un archivo de migracion
+
+Elimina una migracion que no se haya ejecutado (puedes pasar el nombre
+completo o una parte unica del nombre):
+
+```bash
+npm run migration:delete -- 1797393265091-create_users_table.ts
+# o
+npm run migration:delete -- create_users_table
+```
+
+Si la migracion ya fue ejecutada, primero debes revertirla con
+`npm run migration:revert`; luego puedes eliminarla.
+
+Nota: los scripts usan `tsx` (no se necesita `ts-node`) y las migraciones se
+generan en formato ESM porque el proyecto tiene `"type": "module"`.
+`migration:generate` necesita conexion activa a PostgreSQL y la base
 `DB_DATABASE` creada. No uses `--name=...`; TypeORM no tiene esa opcion, el
 nombre va en la ruta del archivo.
