@@ -12,5 +12,12 @@ nest g res modules/admin/inventario/producto
 nest g res modules/admin/inventario/almacen
 nest g res modules/admin/inventario/inventario
 
+### Creando Nuevos Modulos
+nest g resource modules/personas --type rest --crud
+
+nest g resource modules/personas/personas-naturales --type rest --crud
+
+nest g resource modules/personas/personas-juridicas --type rest --crud
+
 
 

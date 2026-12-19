@@ -12,6 +12,7 @@ import { ProductoModule } from './modules/admin/inventario/producto/producto.mod
 import { AlmacenModule } from './modules/admin/inventario/almacen/almacen.module.js';
 import { MarcaModule } from './modules/admin/inventario/marca/marca.module.js';
 import { UnidadMedidaModule } from './modules/admin/inventario/unidad_medida/unidad_medida.module.js';
+import { PersonasModule } from './modules/personas/personas.module.js';
 
 @Module({
   imports: [
@@ -36,6 +37,7 @@ import { UnidadMedidaModule } from './modules/admin/inventario/unidad_medida/uni
     InventarioModule,
     MarcaModule,
     UnidadMedidaModule,
+    PersonasModule,
   ],
   controllers: [AppController],
   providers: [AppService],
