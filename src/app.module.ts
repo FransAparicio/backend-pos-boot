@@ -13,6 +13,9 @@ import { AlmacenModule } from './modules/admin/inventario/almacen/almacen.module
 import { MarcaModule } from './modules/admin/inventario/marca/marca.module.js';
 import { UnidadMedidaModule } from './modules/admin/inventario/unidad_medida/unidad_medida.module.js';
 import { PersonasModule } from './modules/personas/personas.module.js';
+import { ClientesModule } from './modules/clientes/clientes.module.js';
+import { ProveedoresModule } from './modules/proveedores/proveedores.module.js';
+import { UsuariosModule } from './modules/usuarios/usuarios.module.js';
 
 @Module({
   imports: [
@@ -38,6 +41,9 @@ import { PersonasModule } from './modules/personas/personas.module.js';
     MarcaModule,
     UnidadMedidaModule,
     PersonasModule,
+    ClientesModule,
+    ProveedoresModule,
+    UsuariosModule,
   ],
   controllers: [AppController],
   providers: [AppService],

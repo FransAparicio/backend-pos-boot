@@ -9,6 +9,8 @@ import {
 } from 'typeorm';
 import { PersonaJuridica } from './personas-juridica.entity.js';
 import { PersonaNatural } from './personas-natural.entity.js';
+import { Proveedor } from '../../proveedores/entities/proveedore.entity.js';
+import { Cliente } from '../../clientes/entities/cliente.entity.js';
 
 export enum TipoPersona {
   NATURAL = 'NATURAL',
@@ -57,4 +59,17 @@ export class Persona {
     (personaJuridica) => personaJuridica.persona,
   )
   personaJuridica: PersonaJuridica;
+
+  @OneToOne(
+    () => Cliente,
+    (cliente) => cliente.persona,
+  )
+  cliente: Cliente;
+
+  @OneToOne(
+    () => Proveedor,
+    (proveedor) => proveedor.persona,
+  )
+  proveedor: Proveedor;
+
 }

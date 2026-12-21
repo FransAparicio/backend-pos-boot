@@ -8,6 +8,7 @@ import {
   Index,
 } from 'typeorm';
 import { Persona } from './persona.entity.js';
+import { Usuario } from '../../usuarios/entities/usuario.entity.js';
 
 @Entity('personas_naturales')
 @Index(
@@ -67,4 +68,11 @@ export class PersonaNatural {
     referencedColumnName: 'id',
   })
   persona: Persona;
+
+  @OneToOne(
+    () => Usuario,
+    (usuario) => usuario.personaNatural,
+  )
+  usuario: Usuario;
+
 }
