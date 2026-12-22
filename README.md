@@ -1,4 +1,6 @@
 <p align="center">
+  <img src="./docs/assets/BootService.png" width="110" alt="BootService Logo" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
   <img src="https://cdn.simpleicons.org/nestjs/E0234E" width="110" alt="NestJS Logo" />
 </p>
 
@@ -291,6 +293,7 @@ La configuración actual tiene `synchronize: false`, tanto en `AppModule` como e
 ```text
 backend_pos_boot/
 ├── docs/                                 # Apuntes de comandos de Nest y migraciones
+│   └── assets/                           # Recursos gráficos (logo BootService)
 ├── src/
 │   ├── app.controller.ts                 # Controlador raíz (GET /)
 │   ├── app.module.ts                     # Módulo raíz: configuración y TypeORM
