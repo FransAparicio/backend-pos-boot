@@ -1,13 +1,16 @@
 <p align="center">
-  <img src="./docs/assets/BootService.png" width="110" alt="BootService Logo" />
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/nestjs/E0234E" width="110" alt="NestJS Logo" />
+  <img src="./docs/assets/BootService.png" width="150" alt="BootService Logo" />
 </p>
 
 <h1 align="center">Backend POS / Inventarios</h1>
 
 <p align="center">
-  API REST desarrollada con <strong>NestJS</strong>, <strong>TypeORM</strong> y <strong>PostgreSQL</strong> para la gestión de ventas (POS), inventarios, usuarios, roles, permisos y personas.
+  <strong>BootService</strong> · API REST para la gestión de ventas (POS), inventarios,<br/>
+  usuarios, roles, permisos y personas.
+</p>
+
+<p align="center">
+  <em>Desarrollado con NestJS, TypeORM y PostgreSQL</em>
 </p>
 
 <p align="center">
@@ -17,6 +20,9 @@
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/TypeORM-FE0803?style=for-the-badge&logo=typeorm&logoColor=white" alt="TypeORM" />
   <img src="https://img.shields.io/badge/Swagger-85EA2D?style=for-the-badge&logo=swagger&logoColor=black" alt="Swagger" />
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white" alt="Vitest" />
   <img src="https://img.shields.io/badge/Oxlint-000000?style=for-the-badge&logo=oxc&logoColor=white" alt="Oxlint" />
   <img src="https://img.shields.io/badge/Prettier-F7B93E?style=for-the-badge&logo=prettier&logoColor=black" alt="Prettier" />
