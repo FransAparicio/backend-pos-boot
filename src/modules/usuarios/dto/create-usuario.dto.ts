@@ -11,10 +11,11 @@ export class CreateUsuarioDto {
     name: string;
 
     @ApiProperty()
-    @IsEmail({})
+    @IsEmail({}, {message: "Ingrese un correo electronico válido"})
     email: string;
 
     @ApiProperty()
     @IsString({message: "El password debe ser alfanumerico"})
+    @MinLength(5, {message: "El password debe tener como minimo 5 caracteres"})
     password: string;
 }
