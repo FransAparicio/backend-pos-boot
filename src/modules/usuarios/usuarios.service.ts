@@ -1,15 +1,24 @@
 import { Injectable } from '@nestjs/common';
 import { CreateUsuarioDto } from './dto/create-usuario.dto.js';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto.js';
+import { Repository } from 'typeorm';
+import { Usuario } from './entities/usuario.entity.js';
+import { InjectRepository } from '@nestjs/typeorm';
 
 @Injectable()
 export class UsuariosService {
+
+  constructor(
+    @InjectRepository(Usuario)
+    private usuarioRepository: Repository<Usuario>
+  ){}
+
   create(createUsuarioDto: CreateUsuarioDto) {
     return 'This action adds a new usuario';
   }
 
   findAll() {
-    return `This action returns all usuarios`;
+    return this.usuarioRepository.find(); // selecciona todos los usuarios
   }
 
   findOne(id: number) {

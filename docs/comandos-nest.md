@@ -12,6 +12,8 @@ nest g res modules/admin/inventario/producto
 nest g res modules/admin/inventario/almacen
 nest g res modules/admin/inventario/inventario
 
+nest g res modules/admin/inventario/sucursal
+
 ### Creando Nuevos Modulos
 nest g resource modules/personas --type rest --crud
 

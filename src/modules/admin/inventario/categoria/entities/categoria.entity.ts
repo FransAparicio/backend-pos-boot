@@ -15,8 +15,7 @@ export class Categoria {
 
     // Una categoría tiene muchos productos
     @OneToMany(() => Producto, 
-        (producto) => producto.categoria, 
-        {eager: true}
+        (producto) => producto.categoria
     )
     productos: Producto[];
 

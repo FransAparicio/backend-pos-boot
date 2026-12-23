@@ -16,6 +16,7 @@ import { PersonasModule } from './modules/personas/personas.module.js';
 import { ClientesModule } from './modules/clientes/clientes.module.js';
 import { ProveedoresModule } from './modules/proveedores/proveedores.module.js';
 import { UsuariosModule } from './modules/usuarios/usuarios.module.js';
+import { SucursalModule } from './modules/admin/inventario/sucursal/sucursal.module.js';
 
 @Module({
   imports: [
@@ -44,6 +45,7 @@ import { UsuariosModule } from './modules/usuarios/usuarios.module.js';
     ClientesModule,
     ProveedoresModule,
     UsuariosModule,
+    SucursalModule,
   ],
   controllers: [AppController],
   providers: [AppService],
