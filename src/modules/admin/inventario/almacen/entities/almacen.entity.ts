@@ -1,4 +1,5 @@
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import type { Relation } from 'typeorm';
 import { Sucursal } from "../../sucursal/entities/sucursal.entity.js";
 
 @Entity("almacenes")
@@ -21,5 +22,5 @@ export class Almacen {
         onDelete: 'RESTRICT',
     })
     @JoinColumn({ name: 'sucursal_id' })
-    sucursal: Sucursal;
+    sucursal: Relation<Sucursal>;
 }

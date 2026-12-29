@@ -1,4 +1,5 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import type { Relation } from 'typeorm';
 import { Categoria } from "../../categoria/entities/categoria.entity.js";
 import { Marca } from "../../marca/entities/marca.entity.js";
 import { UnidadMedida } from "../../unidad_medida/entities/unidad_medida.entity.js";
@@ -35,7 +36,7 @@ export class Producto {
             onDelete: "RESTRICT"        
         })
     @JoinColumn({name: "categoria_id"})
-    categoria: Categoria;
+    categoria: Relation<Categoria>;
 
     // Relación con marca
     @ManyToOne(
@@ -46,7 +47,7 @@ export class Producto {
         }
     )
     @JoinColumn({ name: 'marca_id' })
-    marca: Marca;
+    marca: Relation<Marca>;
 
     // Unidad de medida base
     @ManyToOne(
@@ -57,14 +58,14 @@ export class Producto {
         }
     )
     @JoinColumn({ name: 'unidad_base_id' })
-    unidadBase: UnidadMedida;
+    unidadBase: Relation<UnidadMedida>;
 
     // Unidades comerciales adicionales
     @OneToMany(
         () => ProductoUnidad,
         unidad => unidad.producto
     )
-    unidades: ProductoUnidad[];
+    unidades: Relation<ProductoUnidad[]>;
 
     @CreateDateColumn({ name: 'created_at' })
     createdAt: Date;

@@ -1,4 +1,5 @@
-import { Column, CreateDateColumn, Entity, OneToMany, PrimaryColumn, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import type { Relation } from 'typeorm';
 import { Producto } from "../../producto/entities/producto.entity.js";
 
 @Entity("marcas")
@@ -30,7 +31,7 @@ export class Marca {
         () => Producto,
         producto => producto.marca
     )
-    productos: Producto[];
+    productos: Relation<Producto[]>;
 
     @CreateDateColumn({ name: 'created_at' })
     createdAt: Date;

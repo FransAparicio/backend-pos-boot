@@ -3,8 +3,9 @@ import {
   Entity,
   JoinTable,
   ManyToMany,
-  PrimaryGeneratedColumn,
+  PrimaryGeneratedColumn
 } from 'typeorm';
+import type { Relation } from 'typeorm';
 import { Permission } from '../../permissions/entities/permission.entity.js';
 
 @Entity('roles')
@@ -30,5 +31,5 @@ export class Role {
       referencedColumnName: 'id',
     },
   })
-  permissions: Permission[];
+  permissions: Relation<Permission[]>;
 }

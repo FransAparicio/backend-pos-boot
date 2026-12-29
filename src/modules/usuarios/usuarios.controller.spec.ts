@@ -5,10 +5,24 @@ import { UsuariosService } from './usuarios.service.js';
 describe('UsuariosController', () => {
   let controller: UsuariosController;
 
+  const usuariosService = {
+    create: vi.fn(),
+    findAll: vi.fn(),
+    findOne: vi.fn(),
+    update: vi.fn(),
+    remove: vi.fn(),
+  };
+
   beforeEach(async () => {
+    vi.clearAllMocks();
     const module: TestingModule = await Test.createTestingModule({
       controllers: [UsuariosController],
-      providers: [UsuariosService],
+      providers: [
+        {
+          provide: UsuariosService,
+          useValue: usuariosService,
+        },
+      ],
     }).compile();
 
     controller = module.get<UsuariosController>(UsuariosController);

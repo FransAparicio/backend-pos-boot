@@ -5,8 +5,9 @@ import {
   Column,
   CreateDateColumn,
   UpdateDateColumn,
-  OneToOne,
+  OneToOne
 } from 'typeorm';
+import type { Relation } from 'typeorm';
 import { PersonaJuridica } from './personas-juridica.entity.js';
 import { PersonaNatural } from './personas-natural.entity.js';
 import { Proveedor } from '../../proveedores/entities/proveedore.entity.js';
@@ -52,24 +53,24 @@ export class Persona {
     () => PersonaNatural,
     (personaNatural) => personaNatural.persona,
   )
-  personaNatural: PersonaNatural;
+  personaNatural: Relation<PersonaNatural>;
 
   @OneToOne(
     () => PersonaJuridica,
     (personaJuridica) => personaJuridica.persona,
   )
-  personaJuridica: PersonaJuridica;
+  personaJuridica: Relation<PersonaJuridica>;
 
   @OneToOne(
     () => Cliente,
     (cliente) => cliente.persona,
   )
-  cliente: Cliente;
+  cliente: Relation<Cliente>;
 
   @OneToOne(
     () => Proveedor,
     (proveedor) => proveedor.persona,
   )
-  proveedor: Proveedor;
+  proveedor: Relation<Proveedor>;
 
 }

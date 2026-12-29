@@ -1,4 +1,5 @@
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import type { Relation } from 'typeorm';
 import { Almacen } from "../../almacen/entities/almacen.entity.js";
 
 @Entity("sucursales")
@@ -22,6 +23,6 @@ export class Sucursal {
     @OneToMany(() => Almacen,
         (almacen) => almacen.sucursal
     )
-    almacenes: Almacen[];
+    almacenes: Relation<Almacen[]>;
 
 }

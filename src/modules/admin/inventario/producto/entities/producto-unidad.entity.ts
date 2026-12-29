@@ -9,6 +9,7 @@ import {
     CreateDateColumn,
     UpdateDateColumn
 } from 'typeorm';
+import type { Relation } from 'typeorm';
 
 import { Producto } from './producto.entity.js';
 import { UnidadMedida } from '../../unidad_medida/entities/unidad_medida.entity.js';
@@ -30,7 +31,7 @@ export class ProductoUnidad {
         }
     )
     @JoinColumn({ name: 'producto_id' })
-    producto: Producto;
+    producto: Relation<Producto>;
 
     @ManyToOne(
         () => UnidadMedida,
@@ -41,7 +42,7 @@ export class ProductoUnidad {
         }
     )
     @JoinColumn({ name: 'unidad_medida_id' })
-    unidadMedida: UnidadMedida;
+    unidadMedida: Relation<UnidadMedida>;
 
     @Column({
         type: 'numeric',

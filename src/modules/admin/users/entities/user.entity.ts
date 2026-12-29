@@ -3,8 +3,9 @@ import {
   Entity,
   JoinTable,
   ManyToMany,
-  PrimaryGeneratedColumn,
+  PrimaryGeneratedColumn
 } from 'typeorm';
+import type { Relation } from 'typeorm';
 import { Role } from '../../roles/entities/role.entity.js';
 
 @Entity('users')
@@ -30,5 +31,5 @@ export class User {
     joinColumn: { name: 'user_id' },
     inverseJoinColumn: { name: 'role_id' },
   })
-  roles: Role[];
+  roles: Relation<Role[]>;
 }

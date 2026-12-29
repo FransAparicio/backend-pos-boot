@@ -1,4 +1,5 @@
 import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import type { Relation } from 'typeorm';
 import { Producto } from "../../producto/entities/producto.entity.js";
 import { ProductoUnidad } from "../../producto/entities/producto-unidad.entity.js";
 
@@ -47,13 +48,13 @@ export class UnidadMedida {
         () => Producto,
         producto => producto.unidadBase
     )
-    productosBase: Producto[];
+    productosBase: Relation<Producto[]>;
 
     @OneToMany(
         () => ProductoUnidad,
         productoUnidad => productoUnidad.unidadMedida
     )
-    unidadesProductos: ProductoUnidad[];
+    unidadesProductos: Relation<ProductoUnidad[]>;
 
     @CreateDateColumn({ name: 'created_at' })
     createdAt: Date;

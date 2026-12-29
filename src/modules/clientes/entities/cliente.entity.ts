@@ -7,8 +7,9 @@ import {
   JoinColumn,
   CreateDateColumn,
   UpdateDateColumn,
-  Index,
+  Index
 } from 'typeorm';
+import type { Relation } from 'typeorm';
 import { Persona } from '../../personas/entities/persona.entity.js';
 
 @Entity('clientes')
@@ -65,5 +66,5 @@ export class Cliente {
     name: 'persona_id',
     referencedColumnName: 'id',
   })
-  persona: Persona;
+  persona: Relation<Persona>;
 }

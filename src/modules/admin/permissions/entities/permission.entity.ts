@@ -1,4 +1,5 @@
 import { Column, Entity, ManyToMany, PrimaryGeneratedColumn } from 'typeorm';
+import type { Relation } from 'typeorm';
 import { Role } from '../../roles/entities/role.entity.js';
 
 @Entity('permissions')
@@ -16,5 +17,5 @@ export class Permission {
   subject: string; // User, Producto, Categoria
 
   @ManyToMany(() => Role, (role) => role.permissions)
-  roles: Role[];
+  roles: Relation<Role[]>;
 }

@@ -2,14 +2,14 @@
 import {
   Entity,
   PrimaryGeneratedColumn,
-  PrimaryColumn,
   Column,
   OneToOne,
   JoinColumn,
   CreateDateColumn,
   UpdateDateColumn,
-  Index,
+  Index
 } from 'typeorm';
+import type { Relation } from 'typeorm';
 import { PersonaNatural } from '../../personas/entities/personas-natural.entity.js';
 
 @Entity('usuarios')
@@ -77,7 +77,8 @@ export class Usuario {
   )
   @JoinColumn({
     name: 'persona_id',
+    // PersonaNatural usa `personaId` como clave primaria (columna persona_id).
     referencedColumnName: 'personaId',
   })
-  personaNatural: PersonaNatural;
+  personaNatural: Relation<PersonaNatural>;
 }
