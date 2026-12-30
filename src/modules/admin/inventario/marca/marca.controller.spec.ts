@@ -5,10 +5,24 @@ import { MarcaService } from './marca.service.js';
 describe('MarcaController', () => {
   let controller: MarcaController;
 
+  const marcaService = {
+    create: vi.fn(),
+    findAll: vi.fn(),
+    findOne: vi.fn(),
+    update: vi.fn(),
+    remove: vi.fn(),
+  };
+
   beforeEach(async () => {
+    vi.clearAllMocks();
     const module: TestingModule = await Test.createTestingModule({
       controllers: [MarcaController],
-      providers: [MarcaService],
+      providers: [
+        {
+          provide: MarcaService,
+          useValue: marcaService,
+        },
+      ],
     }).compile();
 
     controller = module.get<MarcaController>(MarcaController);
